@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun, Nur Laila Alvia — Dari Elka</title>
+  <meta name="description" content="Sebuah kado ulang tahun spesial dari Elka untuk Nur Laila Alvia, 4 Desember." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Pastel Orbs & Floating Hearts Layer -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+  <div class="floating-decor" id="floatingDecor" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Background Song -->
+  <audio id="bgMusic" src="https://api.theresav.eu/89d0.mp3" loop preload="auto"></audio>
+
+  <!-- Opening Invitation Cover -->
+  <div id="introCover" class="intro-cover" role="dialog" aria-modal="true" aria-label="Undangan Ulang Tahun Nur Laila Alvia">
+    <div class="intro-card">
+      <div class="intro-border">
+        <p class="intro-eyebrow">Edisi Spesial • 04 Desember</p>
+        <div class="intro-monogram" aria-hidden="true">
+          <svg class="intro-heart-icon" viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <h1 class="intro-title">Untuk <em>Nur Laila Alvia</em></h1>
+        <p class="intro-from">Dari Elka, dengan sepenuh hati</p>
+        <p class="intro-subtitle">
+          Ada sedikit kenangan kita, seikat bunga, kue untuk dipotong, dan sepucuk surat yang aku siapkan khusus di hari lahirmu.
+        </p>
+        <button id="openGiftBtn" class="btn-primary btn-shimmer" type="button">
+          <span>Buka Kado Ulang Tahun</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+        <p class="intro-hint">Nyalakan volume sedikit biar lagunya ikut mengalun</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Navigation & Music Control -->
+  <header class="top-bar">
+    <a href="#hero" class="brand-mark">
+      Alvi
+      <svg class="brand-heart" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      Elka
+    </a>
+    <nav class="nav-links" aria-label="Navigasi Halaman">
+      <a href="#galeri">Kenangan</a>
+      <a href="#kue">Potong Kue</a>
+      <a href="#buket">Buket Bunga</a>
+      <a href="#surat">Surat</a>
+      <a href="#harapan">Harapan</a>
+    </nav>
+    <button id="musicToggle" class="music-pill" type="button" aria-pressed="false" title="Putar atau jeda lagu">
+      <span class="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="music-label">Putar Lagu</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="date-ribbon">
+            <span>04 Desember 2011</span>
+            <span class="divider"></span>
+            <span>Sweet 15</span>
+          </div>
+          <h1 class="hero-title">
+            Selamat Ulang Tahun,<br />
+            <span class="hero-name">Nur Laila Alvia</span>
+          </h1>
+          <p class="hero-lead">
+            Terima kasih sudah lahir ke dunia, tumbuh jadi seseorang yang manis, hangat, dan selalu berhasil bikin hari-hari Elka terasa jauh lebih indah. Semoga usia barumu dipenuhi hal-hal baik yang kamu doakan diam-diam.
+          </p>
+
+          <div class="countdown-box" id="countdownBox">
+            <p class="countdown-label" id="countdownLabel">Menuju 4 Desember</p>
+            <div class="countdown-grid" id="countdownGrid">
+              <div class="cd-unit">
+                <strong id="cdDays">00</strong>
+                <span>Hari</span>
+              </div>
+              <div class="cd-sep">:</div>
+              <div class="cd-unit">
+                <strong id="cdHours">00</strong>
+                <span>Jam</span>
+              </div>
+              <div class="cd-sep">:</div>
+              <div class="cd-unit">
+                <strong id="cdMins">00</strong>
+                <span>Menit</span>
+              </div>
+              <div class="cd-sep">:</div>
+              <div class="cd-unit">
+                <strong id="cdSecs">00</strong>
+                <span>Detik</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#kue" class="btn-primary btn-shimmer">Tiup Lilin &amp; Potong Kue</a>
+            <a href="#surat" class="btn-outline">Baca Surat dari Elka</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-frame-stack">
+            <figure class="hero-photo hero-photo-back">
+              <img src="assets/photos/photo-2.jpg" alt="Mirror selfie bersama di kafe" />
+            </figure>
+            <figure class="hero-photo hero-photo-front">
+              <img src="assets/photos/photo-4.jpg" alt="Foto bersama dengan pose peace" />
+              <figcaption>04 • 12 • 2011 — always my favorite person</figcaption>
+            </figure>
+            <div class="stamp-badge" aria-hidden="true">
+              <svg class="stamp-ring" viewBox="0 0 130 130" width="122" height="122">
+                <defs>
+                  <path id="stampCircle" d="M 65, 65 m -48, 0 a 48,48 0 1,1 96,0 a 48,48 0 1,1 -96,0" />
+                </defs>
+                <text fill="currentColor" font-size="9.4" letter-spacing="1.8" font-weight="600">
+                  <textPath href="#stampCircle">HAPPY 15TH BIRTHDAY • NUR LAILA ALVIA • </textPath>
+                </text>
+              </svg>
+              <svg class="stamp-heart" viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 01: 4 FOTO KENANGAN -->
+    <section id="galeri" class="section gallery-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="chapter-tag">Bab 01 — Galeri Kenangan</span>
+          <h2 class="section-title">Empat Potret Favorit <em>Alvi &amp; Elka</em></h2>
+          <p class="section-desc">
+            Dari filter aneh yang bikin ngakak sampai mirror selfie santai — klik fotonya untuk melihat lebih dekat dan membaca catatan kecil di baliknya.
+          </p>
+        </div>
+
+        <div class="polaroid-grid">
+          <article class="polaroid-card tilt-1 reveal" data-photo-index="0" tabindex="0" role="button" aria-label="Buka foto kenangan 1">
+            <div class="washi-tape tape-pink" aria-hidden="true"></div>
+            <div class="polaroid-img-wrap">
+              <img src="assets/photos/photo-1.jpg" alt="Selfie kemeja garis biru dengan filter kumis dan kacamata" loading="lazy" />
+              <span class="polaroid-love-badge" aria-hidden="true">♥</span>
+            </div>
+            <div class="polaroid-meta">
+              <span class="polaroid-num">No. 01</span>
+              <p class="polaroid-caption">Kemeja kembar, kumis kembar — selera humor kita emang juara.</p>
+            </div>
+          </article>
+
+          <article class="polaroid-card tilt-2 reveal" data-photo-index="1" tabindex="0" role="button" aria-label="Buka foto kenangan 2">
+            <div class="washi-tape tape-lavender" aria-hidden="true"></div>
+            <div class="polaroid-img-wrap landscape-fit">
+              <img src="assets/photos/photo-2.jpg" alt="Mirror selfie bersama di kafe bernuansa kayu" loading="lazy" />
+              <span class="polaroid-love-badge" aria-hidden="true">♥</span>
+            </div>
+            <div class="polaroid-meta">
+              <span class="polaroid-num">No. 02</span>
+              <p class="polaroid-caption">Mirror selfie favorit di kafe, selalu suka liat senyum kamu.</p>
+            </div>
+          </article>
+
+          <article class="polaroid-card tilt-3 reveal" data-photo-index="2" tabindex="0" role="button" aria-label="Buka foto kenangan 3">
+            <div class="washi-tape tape-peach" aria-hidden="true"></div>
+            <div class="polaroid-img-wrap">
+              <img src="assets/photos/photo-3.jpg" alt="Selfie dengan filter masker tengkorak merah dan mata menyala" loading="lazy" />
+              <span class="polaroid-love-badge" aria-hidden="true">♥</span>
+            </div>
+            <div class="polaroid-meta">
+              <span class="polaroid-num">No. 03</span>
+              <p class="polaroid-caption">Mode sangar bareng, padahal aslinya paling sering ketawa.</p>
+            </div>
+          </article>
+
+          <article class="polaroid-card tilt-4 reveal" data-photo-index="3" tabindex="0" role="button" aria-label="Buka foto kenangan 4">
+            <div class="washi-tape tape-rose" aria-hidden="true"></div>
+            <div class="polaroid-img-wrap">
+              <img src="assets/photos/photo-4.jpg" alt="Mirror selfie kafe dengan pose dua jari" loading="lazy" />
+              <span class="polaroid-love-badge" aria-hidden="true">♥</span>
+            </div>
+            <div class="polaroid-meta">
+              <span class="polaroid-num">No. 04</span>
+              <p class="polaroid-caption">Pose peace paling gemes — semoga selalu ceria kayak gini ya.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: KUE ULANG TAHUN INTERAKTIF (TIUP LILIN & POTONG KUE) -->
+    <section id="kue" class="section cake-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="chapter-tag">Bab 02 — Kue Ulang Tahun</span>
+          <h2 class="section-title">Make a Wish &amp; <em>Potong Kuenya</em></h2>
+          <p class="section-desc" id="cakeInstruction">
+            Langkah 1: Pejamkan mata sebentar, buat harapan terbaikmu, lalu klik lilin-lilinnya (atau tekan tombol) untuk meniupnya.
+          </p>
+        </div>
+
+        <div class="cake-stage reveal">
+          <div class="cake-steps-indicator" aria-label="Tahapan Kue">
+            <span class="step-pill active" id="stepPill1">1. Tiup Lilin</span>
+            <span class="step-arrow">→</span>
+            <span class="step-pill" id="stepPill2">2. Potong Kue</span>
+            <span class="step-arrow">→</span>
+            <span class="step-pill" id="stepPill3">3. Potongan Pertama</span>
+          </div>
+
+          <div class="cake-interactive-area" id="cakeInteractiveArea">
+            <!-- Knife visual for cutting -->
+            <div class="cake-knife" id="cakeKnife" aria-hidden="true">
+              <svg width="130" height="36" viewBox="0 0 130 36" fill="none">
+                <path d="M4 18 C 28 8, 66 8, 86 15 L 86 22 C 62 24, 24 23, 4 18 Z" fill="url(#bladeGrad)" stroke="#C6899F" stroke-width="1"/>
+                <rect x="85" y="13" width="38" height="10" rx="5" fill="#D95D82"/>
+                <rect x="85" y="13" width="7" height="10" rx="2" fill="#F2C2CF"/>
+                <circle cx="115" cy="18" r="1.8" fill="#FFF0F5"/>
+                <defs>
+                  <linearGradient id="bladeGrad" x1="4" y1="12" x2="86" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FFFFFF"/>
+                    <stop offset="0.55" stop-color="#F7E7EE"/>
+                    <stop offset="1" stop-color="#E3C7D3"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <!-- Swipe guide overlay when ready to cut -->
+            <div class="cut-guide" id="cutGuide" hidden>
+              <span class="cut-line"></span>
+              <span class="cut-hint">Geser ke bawah atau klik "Potong Kue"</span>
+            </div>
+
+            <!-- Artisan Illustrated Birthday Cake SVG -->
+            <svg id="cakeSvg" class="cake-svg" viewBox="0 0 460 360" role="img" aria-label="Kue ulang tahun stroberi krim dengan lilin menyala">
+              <defs>
+                <linearGradient id="standGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#F5DCE6"/>
+                </linearGradient>
+                <linearGradient id="tierBottomGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FFDCE8"/>
+                  <stop offset="48%" stop-color="#FFF4F8"/>
+                  <stop offset="100%" stop-color="#F7C2D5"/>
+                </linearGradient>
+                <linearGradient id="tierTopGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FFE8F0"/>
+                  <stop offset="50%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#F9D0DF"/>
+                </linearGradient>
+                <linearGradient id="dripGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F285A6"/>
+                  <stop offset="100%" stop-color="#D9567E"/>
+                </linearGradient>
+                <radialGradient id="flameGrad" cx="50%" cy="65%" r="50%">
+                  <stop offset="0%" stop-color="#FFFBE6"/>
+                  <stop offset="50%" stop-color="#FFD166"/>
+                  <stop offset="100%" stop-color="#F77F52" stop-opacity="0.92"/>
+                </radialGradient>
+                <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Shadow under cake stand -->
+              <ellipse cx="210" cy="332" rx="145" ry="14" fill="#9E3B5D" opacity="0.1"/>
+
+              <!-- Porcelain Cake Stand -->
+              <path d="M180 288 L240 288 L252 325 C252 331 168 331 168 325 Z" fill="url(#standGrad)" stroke="#EBC3D2" stroke-width="1.5"/>
+              <ellipse cx="210" cy="288" rx="142" ry="18" fill="#FFFFFF" stroke="#EBC3D2" stroke-width="1.5"/>
+              <ellipse cx="210" cy="285" rx="128" ry="12" fill="#FCECF2"/>
+
+              <!-- Bottom Tier -->
+              <g id="cakeMainBody">
+                <path d="M98 205 L98 278 C98 292 322 292 322 278 L322 205 Z" fill="url(#tierBottomGrad)" stroke="#F0BBD0" stroke-width="1.2"/>
+                <ellipse cx="210" cy="205" rx="112" ry="15" fill="#FFF7FA" stroke="#F0BBD0" stroke-width="1.2"/>
+                <!-- Decorative rose-gold ribbon around bottom tier -->
+                <path d="M98 258 C98 271 322 271 322 258 L322 266 C322 279 98 279 98 266 Z" fill="#E88AA8" opacity="0.85"/>
+                <!-- Cream pearls around base -->
+                <g fill="#FFFFFF" stroke="#F3C7D7" stroke-width="0.9">
+                  <circle cx="110" cy="280" r="6"/><circle cx="126" cy="284" r="6"/><circle cx="143" cy="287" r="6"/>
+                  <circle cx="161" cy="289" r="6"/><circle cx="179" cy="290" r="6"/><circle cx="197" cy="291" r="6"/>
+                  <circle cx="215" cy="291" r="6"/><circle cx="233" cy="290" r="6"/><circle cx="251" cy="289" r="6"/>
+                  <circle cx="269" cy="287" r="6"/><circle cx="286" cy="284" r="6"/><circle cx="302" cy="280" r="6"/>
+                </g>
+
+                <!-- Bottom tier strawberry pink glaze drip -->
+                <path d="M98 205 C98 218 114 218 114 232 C114 242 128 242 128 225 C128 216 144 216 144 238 C144 248 158 248 158 227 C158 219 178 219 178 234 C178 242 192 242 192 224 C192 218 228 218 228 237 C228 247 242 247 242 225 C242 218 262 218 262 232 C262 241 276 241 276 224 C276 216 296 216 296 235 C296 243 310 243 310 222 C310 214 322 214 322 205 Z" fill="url(#dripGrad)" opacity="0.9"/>
+
+                <!-- Top Tier -->
+                <path d="M132 135 L132 198 C132 210 288 210 288 198 L288 135 Z" fill="url(#tierTopGrad)" stroke="#F0BBD0" stroke-width="1.2"/>
+                <ellipse cx="210" cy="135" rx="78" ry="12" fill="#FFFFFF" stroke="#F0BBD0" stroke-width="1.2"/>
+
+                <!-- Top tier strawberry glaze drip -->
+                <path d="M132 135 C132 146 144 146 144 162 C144 170 156 170 156 152 C156 145 170 145 170 168 C170 176 182 176 182 155 C182 148 198 148 198 163 C198 170 210 170 210 152 C210 146 226 146 226 169 C226 177 238 177 238 154 C238 147 254 147 254 164 C254 172 266 172 266 152 C266 145 288 145 288 135 Z" fill="url(#dripGrad)"/>
+
+                <!-- Strawberries on top -->
+                <g>
+                  <path d="M148 134 C143 125 148 117 154 117 C160 117 165 125 160 134 C157 137 151 137 148 134 Z" fill="#E04666"/>
+                  <path d="M150 119 L154 114 L158 119 Z" fill="#779E74"/>
+                  <path d="M260 134 C255 125 260 117 266 117 C272 117 277 125 272 134 C269 137 263 137 260 134 Z" fill="#E04666"/>
+                  <path d="M262 119 L266 114 L270 119 Z" fill="#779E74"/>
+                </g>
+
+                <!-- Rose-Gold "15" Cake Topper -->
+                <g class="cake-topper">
+                  <line x1="200" y1="130" x2="200" y2="82" stroke="#D97999" stroke-width="2"/>
+                  <line x1="220" y1="130" x2="220" y2="82" stroke="#D97999" stroke-width="2"/>
+                  <text x="210" y="84" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="700" font-size="38" fill="#D9567E" stroke="#A6355A" stroke-width="0.5">15</text>
+                </g>
+
+                <!-- Plaque on Cake -->
+                <rect x="172" y="232" width="76" height="22" rx="11" fill="#FFFFFF" stroke="#F0A5BE" stroke-width="1.2"/>
+                <text x="210" y="246.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-weight="600" font-size="12.5" fill="#B53860">Alvi • 15</text>
+              </g>
+
+              <!-- Cut interior notch (revealed when sliced) -->
+              <g id="cakeNotch" class="cake-notch" opacity="0">
+                <polygon points="246,198 310,206 310,276 246,274" fill="#FCE5D8" stroke="#F0BBD0" stroke-width="1"/>
+                <path d="M246 226 L310 230 L310 238 L246 234 Z" fill="#F285A6"/>
+                <path d="M246 250 L310 254 L310 262 L246 258 Z" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Separated Cake Slice on Small Porcelain Plate -->
+              <g id="cakeSliceGroup" class="cake-slice-group">
+                <ellipse cx="385" cy="306" rx="58" ry="13" fill="#FFFFFF" stroke="#EBC3D2" stroke-width="1.5"/>
+                <ellipse cx="385" cy="304" rx="44" ry="8" fill="#FCECF2"/>
+                <polygon points="348,296 418,292 418,242 348,252" fill="#FCE8DC" stroke="#F0BBD0" stroke-width="1"/>
+                <polygon points="348,266 418,259 418,267 348,274" fill="#F285A6"/>
+                <polygon points="348,280 418,274 418,282 348,288" fill="#FFFFFF"/>
+                <polygon points="348,252 418,242 400,231 348,244" fill="#F285A6"/>
+                <circle cx="388" cy="236" r="6" fill="#E04666"/>
+                <path d="M385 231 L388 227 L391 231 Z" fill="#779E74"/>
+              </g>
+
+              <!-- 5 Interactive Candles -->
+              <g id="candlesGroup">
+                <g class="candle" data-candle="0" transform="translate(154, 92)" tabindex="0" role="button" aria-label="Tiup lilin 1">
+                  <rect x="-4.5" y="16" width="9" height="28" rx="3" fill="#FFB8CE" stroke="#E689A8" stroke-width="0.8"/>
+                  <line x1="0" y1="11" x2="0" y2="16" stroke="#5A2B3D" stroke-width="1.3"/>
+                  <path class="flame" d="M0 0 C5 6 5 11 0 13 C-5 11 -5 6 0 0 Z" fill="url(#flameGrad)" filter="url(#softGlow)"/>
+                  <path class="smoke" d="M0 10 Q-4 4 1 -2 Q5 -8 0 -14" fill="none" stroke="#C4A6B1" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+                <g class="candle" data-candle="1" transform="translate(182, 86)" tabindex="0" role="button" aria-label="Tiup lilin 2">
+                  <rect x="-4.5" y="16" width="9" height="32" rx="3" fill="#E4CCF8" stroke="#BC9AD9" stroke-width="0.8"/>
+                  <line x1="0" y1="11" x2="0" y2="16" stroke="#5A2B3D" stroke-width="1.3"/>
+                  <path class="flame" d="M0 0 C5 6 5 11 0 13 C-5 11 -5 6 0 0 Z" fill="url(#flameGrad)" filter="url(#softGlow)"/>
+                  <path class="smoke" d="M0 10 Q4 4 -1 -2 Q-5 -8 0 -14" fill="none" stroke="#C4A6B1" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+                <g class="candle" data-candle="2" transform="translate(210, 96)" tabindex="0" role="button" aria-label="Tiup lilin 3">
+                  <rect x="-4.5" y="16" width="9" height="28" rx="3" fill="#FFD9C2" stroke="#E8AA8A" stroke-width="0.8"/>
+                  <line x1="0" y1="11" x2="0" y2="16" stroke="#5A2B3D" stroke-width="1.3"/>
+                  <path class="flame" d="M0 0 C5 6 5 11 0 13 C-5 11 -5 6 0 0 Z" fill="url(#flameGrad)" filter="url(#softGlow)"/>
+                  <path class="smoke" d="M0 10 Q-3 4 2 -2 Q5 -8 0 -14" fill="none" stroke="#C4A6B1" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+                <g class="candle" data-candle="3" transform="translate(238, 86)" tabindex="0" role="button" aria-label="Tiup lilin 4">
+                  <rect x="-4.5" y="16" width="9" height="32" rx="3" fill="#E4CCF8" stroke="#BC9AD9" stroke-width="0.8"/>
+                  <line x1="0" y1="11" x2="0" y2="16" stroke="#5A2B3D" stroke-width="1.3"/>
+                  <path class="flame" d="M0 0 C5 6 5 11 0 13 C-5 11 -5 6 0 0 Z" fill="url(#flameGrad)" filter="url(#softGlow)"/>
+                  <path class="smoke" d="M0 10 Q4 4 -2 -2 Q-4 -8 0 -14" fill="none" stroke="#C4A6B1" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+                <g class="candle" data-candle="4" transform="translate(266, 92)" tabindex="0" role="button" aria-label="Tiup lilin 5">
+                  <rect x="-4.5" y="16" width="9" height="28" rx="3" fill="#FFB8CE" stroke="#E689A8" stroke-width="0.8"/>
+                  <line x1="0" y1="11" x2="0" y2="16" stroke="#5A2B3D" stroke-width="1.3"/>
+                  <path class="flame" d="M0 0 C5 6 5 11 0 13 C-5 11 -5 6 0 0 Z" fill="url(#flameGrad)" filter="url(#softGlow)"/>
+                  <path class="smoke" d="M0 10 Q-4 4 1 -2 Q4 -8 0 -14" fill="none" stroke="#C4A6B1" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="cake-message-box" id="cakeMessageBox" aria-live="polite">
+            Klik setiap lilin di atas kue untuk meniupnya satu per satu, atau tekan tombol di bawah.
+          </div>
+
+          <div class="cake-controls">
+            <button id="blowAllBtn" class="btn-primary btn-shimmer" type="button">Tiup Semua Lilin</button>
+            <button id="cutCakeBtn" class="btn-outline" type="button" disabled>Potong Kue Sekarang</button>
+            <button id="resetCakeBtn" class="btn-ghost" type="button" hidden>Ulangi dari Awal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: BUKET BUNGA INTERAKTIF -->
+    <section id="buket" class="section bouquet-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="chapter-tag">Bab 03 — Buket Bunga</span>
+          <h2 class="section-title">Seikat Bunga <em>untuk Alvi</em></h2>
+          <p class="section-desc">
+            Setiap tangkai di buket ini menyimpan doa kecil dari Elka buat kamu. Sentuh atau klik tiap bunganya untuk membaca maknanya.
+          </p>
+        </div>
+
+        <div class="bouquet-layout reveal">
+          <div class="bouquet-visual-card">
+            <svg id="bouquetSvg" class="bouquet-svg" viewBox="0 0 420 460" role="img" aria-label="Buket bunga ulang tahun interaktif">
+              <defs>
+                <linearGradient id="kraftBack" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F8DCE6"/>
+                  <stop offset="100%" stop-color="#E7BBD0"/>
+                </linearGradient>
+                <linearGradient id="kraftFront" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFF0F5"/>
+                  <stop offset="100%" stop-color="#F2CCDC"/>
+                </linearGradient>
+                <linearGradient id="blushTissue" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#F5D5E8"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Back Wrapping Paper -->
+              <path d="M210 420 L92 175 Q148 128 210 148 Q272 128 328 175 Z" fill="url(#kraftBack)" stroke="#DBA6BE" stroke-width="1.5"/>
+              <!-- Soft Pearlescent Tissue Paper -->
+              <path d="M210 385 L112 182 Q162 152 210 166 Q258 152 308 182 Z" fill="url(#blushTissue)" opacity="0.92"/>
+
+              <!-- Eucalyptus & Foliage Leaves -->
+              <g class="foliage" fill="#7F9F82" stroke="#5F7E62" stroke-width="1">
+                <path d="M210 305 Q155 215 112 145" fill="none" stroke-width="2.5"/>
+                <ellipse cx="132" cy="182" rx="14" ry="8" transform="rotate(-35 132 182)"/>
+                <ellipse cx="152" cy="212" rx="15" ry="8" transform="rotate(-25 152 212)"/>
+                <ellipse cx="116" cy="154" rx="12" ry="7" transform="rotate(-48 116 154)"/>
+
+                <path d="M210 305 Q265 215 308 145" fill="none" stroke-width="2.5"/>
+                <ellipse cx="288" cy="182" rx="14" ry="8" transform="rotate(35 288 182)"/>
+                <ellipse cx="268" cy="212" rx="15" ry="8" transform="rotate(25 268 212)"/>
+                <ellipse cx="304" cy="154" rx="12" ry="7" transform="rotate(48 304 154)"/>
+
+                <path d="M210 305 L210 120" fill="none" stroke-width="2.2"/>
+                <ellipse cx="192" cy="156" rx="11" ry="6" transform="rotate(-20 192 156)"/>
+                <ellipse cx="228" cy="156" rx="11" ry="6" transform="rotate(20 228 156)"/>
+              </g>
+
+              <!-- Baby's Breath Sprigs -->
+              <g fill="#FFFFFF" stroke="#F0D3DF" stroke-width="0.6">
+                <circle cx="145" cy="142" r="4"/><circle cx="156" cy="134" r="3.5"/><circle cx="136" cy="152" r="3"/>
+                <circle cx="275" cy="142" r="4"/><circle cx="264" cy="134" r="3.5"/><circle cx="284" cy="152" r="3"/>
+                <circle cx="208" cy="116" r="4"/><circle cx="218" cy="122" r="3"/><circle cx="198" cy="122" r="3"/>
+              </g>
+
+              <!-- Stems -->
+              <g stroke="#6C8C6F" stroke-width="3.2" stroke-linecap="round">
+                <line x1="210" y1="330" x2="152" y2="200"/>
+                <line x1="210" y1="330" x2="268" y2="200"/>
+                <line x1="210" y1="330" x2="210" y2="168"/>
+                <line x1="210" y1="330" x2="178" y2="245"/>
+                <line x1="210" y1="330" x2="245" y2="245"/>
+                <line x1="210" y1="330" x2="210" y2="232"/>
+              </g>
+
+              <!-- INTERACTIVE FLOWERS (6 Blossoms) -->
+              <g class="flower-node" data-flower="0" transform="translate(210, 162)" tabindex="0" role="button" aria-label="Mawar Merah Muda">
+                <circle r="34" fill="#F07AA0" opacity="0.2" class="flower-halo"/>
+                <circle cx="-12" cy="-6" r="16" fill="#F285A8"/>
+                <circle cx="12" cy="-6" r="16" fill="#F79AB8"/>
+                <circle cx="0" cy="10" r="16" fill="#E36A91"/>
+                <circle cx="-8" cy="4" r="13" fill="#FBB3CA"/>
+                <circle cx="8" cy="4" r="13" fill="#FFC4D7"/>
+                <circle cx="0" cy="-2" r="10" fill="#D9527D"/>
+                <path d="M-5 -2 Q0 -8 5 -2 Q2 4 -4 1" fill="none" stroke="#FFF0F5" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+
+              <g class="flower-node" data-flower="1" transform="translate(148, 198) rotate(-18)" tabindex="0" role="button" aria-label="Tulip Putih Pink">
+                <circle r="30" fill="#E7B3E8" opacity="0.22" class="flower-halo"/>
+                <path d="M-18 -8 C-20 14 -8 22 0 22 C8 22 20 14 18 -8 C12 -22 4 -12 0 -4 C-4 -12 -12 -22 -18 -8 Z" fill="#FFF7FA" stroke="#E9C3D8" stroke-width="1.2"/>
+                <path d="M-10 -12 C-8 10 0 20 0 20 C0 20 8 10 10 -12 C6 -22 -6 -22 -10 -12 Z" fill="#FADCEB" stroke="#E2B2CC" stroke-width="1"/>
+              </g>
+
+              <g class="flower-node" data-flower="2" transform="translate(272, 198) rotate(16)" tabindex="0" role="button" aria-label="Peony Blush">
+                <circle r="32" fill="#F4A3C0" opacity="0.22" class="flower-halo"/>
+                <circle cx="-11" cy="-8" r="14" fill="#FFC9DC"/>
+                <circle cx="11" cy="-8" r="14" fill="#FFD6E4"/>
+                <circle cx="-12" cy="8" r="14" fill="#F5B2CA"/>
+                <circle cx="12" cy="8" r="14" fill="#FAC1D5"/>
+                <circle cx="0" cy="0" r="13" fill="#FFEAF1"/>
+                <circle cx="0" cy="0" r="6" fill="#F0C265"/>
+              </g>
+
+              <g class="flower-node" data-flower="3" transform="translate(172, 250)" tabindex="0" role="button" aria-label="Bunga Daisy">
+                <circle r="28" fill="#F7D786" opacity="0.2" class="flower-halo"/>
+                <g fill="#FFFFFF" stroke="#F0D4DF" stroke-width="0.9">
+                  <ellipse cx="0" cy="-15" rx="6" ry="11"/>
+                  <ellipse cx="0" cy="15" rx="6" ry="11"/>
+                  <ellipse cx="-15" cy="0" rx="11" ry="6"/>
+                  <ellipse cx="15" cy="0" rx="11" ry="6"/>
+                  <ellipse cx="-11" cy="-11" rx="6" ry="10" transform="rotate(-45 -11 -11)"/>
+                  <ellipse cx="11" cy="-11" rx="6" ry="10" transform="rotate(45 11 -11)"/>
+                  <ellipse cx="-11" cy="11" rx="6" ry="10" transform="rotate(45 -11 11)"/>
+                  <ellipse cx="11" cy="11" rx="6" ry="10" transform="rotate(-45 11 11)"/>
+                </g>
+                <circle cx="0" cy="0" r="7.5" fill="#F2C35B"/>
+              </g>
+
+              <g class="flower-node" data-flower="4" transform="translate(216, 224)" tabindex="0" role="button" aria-label="Mawar Berry">
+                <circle r="30" fill="#C95986" opacity="0.2" class="flower-halo"/>
+                <circle cx="-9" cy="-5" r="13" fill="#C94A78"/>
+                <circle cx="9" cy="-5" r="13" fill="#DC5D8B"/>
+                <circle cx="0" cy="9" r="13" fill="#B33B67"/>
+                <circle cx="0" cy="0" r="9.5" fill="#EB75A0"/>
+                <path d="M-4 0 Q0 -5 4 0 Q2 4 -3 2" fill="none" stroke="#FFE3EE" stroke-width="1.5" stroke-linecap="round"/>
+              </g>
+
+              <g class="flower-node" data-flower="5" transform="translate(256, 254)" tabindex="0" role="button" aria-label="Ranunculus Peach">
+                <circle r="28" fill="#F7B19D" opacity="0.22" class="flower-halo"/>
+                <circle cx="0" cy="0" r="20" fill="#FFC3B4"/>
+                <circle cx="0" cy="0" r="15" fill="#FFD9CF"/>
+                <circle cx="0" cy="0" r="10" fill="#F2A08D"/>
+                <circle cx="0" cy="0" r="5" fill="#FFF4F0"/>
+              </g>
+
+              <!-- Front Blush Paper Wrap -->
+              <path d="M210 426 L124 274 L210 310 L296 274 Z" fill="url(#kraftFront)" stroke="#E3B3C8" stroke-width="1.5"/>
+              <path d="M210 426 L146 286 L210 330 L274 286 Z" fill="#F7DAE7" opacity="0.72"/>
+
+              <!-- Satin Ribbon & Bow -->
+              <g>
+                <rect x="176" y="346" width="68" height="16" rx="6" fill="#D9567E"/>
+                <path d="M210 354 C182 332 162 350 178 364 C188 372 204 362 210 354 Z" fill="#EB6C93" stroke="#BD3F67" stroke-width="1"/>
+                <path d="M210 354 C238 332 258 350 242 364 C232 372 216 362 210 354 Z" fill="#EB6C93" stroke="#BD3F67" stroke-width="1"/>
+                <path d="M204 360 L186 418 L198 412 L209 362 Z" fill="#D9567E"/>
+                <path d="M216 360 L234 418 L222 412 L211 362 Z" fill="#C4446B"/>
+                <circle cx="210" cy="354" r="7.5" fill="#B5385F"/>
+              </g>
+
+              <!-- Little Gift Tag attached to ribbon -->
+              <g transform="translate(242, 378) rotate(12)">
+                <rect x="0" y="0" width="64" height="32" rx="5" fill="#FFFFFF" stroke="#E89CB7" stroke-width="1.2"/>
+                <circle cx="7" cy="16" r="2.2" fill="#E89CB7"/>
+                <text x="35" y="14" text-anchor="middle" font-family="Caveat, cursive" font-size="11.5" fill="#7A485E">Dari Elka</text>
+                <text x="35" y="26" text-anchor="middle" font-family="Caveat, cursive" font-size="13" font-weight="700" fill="#D9567E">utk Alvi</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="bouquet-note-panel">
+            <div class="flower-progress">
+              <span id="flowerProgressText">0 / 6 bunga dibuka</span>
+              <div class="progress-track">
+                <div class="progress-fill" id="flowerProgressFill"></div>
+              </div>
+            </div>
+
+            <div class="flower-card" id="flowerCard">
+              <p class="flower-card-tag" id="flowerTag">Sentuh salah satu bunga</p>
+              <h3 class="flower-card-title" id="flowerTitle">Buket Spesial untuk Nur Laila Alvia</h3>
+              <p class="flower-card-text" id="flowerText">
+                Klik bunga mawar, tulip, peony, daisy, atau ranunculus di sebelah kiri. Tiap kelopaknya punya pesan kecil dari Elka yang khusus ditulis buat hari ulang tahunmu.
+              </p>
+            </div>
+
+            <div class="bouquet-chips" id="bouquetChips">
+              <button type="button" class="flower-chip" data-flower="0">Mawar Blush</button>
+              <button type="button" class="flower-chip" data-flower="1">Tulip Pink</button>
+              <button type="button" class="flower-chip" data-flower="2">Peony</button>
+              <button type="button" class="flower-chip" data-flower="3">Daisy</button>
+              <button type="button" class="flower-chip" data-flower="4">Mawar Berry</button>
+              <button type="button" class="flower-chip" data-flower="5">Ranunculus</button>
+            </div>
+
+            <button id="showerPetalsBtn" class="btn-primary btn-shimmer" type="button">
+              Terima Buket &amp; Tabur Kelopak
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: SURAT UCAPAN BERSEGEL LILIN -->
+    <section id="surat" class="section letter-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="chapter-tag">Bab 04 — Surat Ucapan</span>
+          <h2 class="section-title">Sepucuk Surat <em>dari Elka</em></h2>
+          <p class="section-desc">
+            Klik segel hati di amplop untuk membuka surat ulang tahunnya.
+          </p>
+        </div>
+
+        <div class="letter-stage reveal">
+          <!-- Closed Envelope -->
+          <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="envelope" id="envelopeBox" role="button" tabindex="0" aria-expanded="false" aria-label="Buka amplop surat ucapan">
+              <div class="envelope-flap"></div>
+              <div class="envelope-body">
+                <p class="envelope-to">Dari Elka • Kepada:</p>
+                <p class="envelope-recipient">Nur Laila Alvia</p>
+                <p class="envelope-date">04 Desember</p>
+              </div>
+              <div class="wax-seal" id="waxSeal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+            </div>
+            <p class="envelope-prompt" id="envelopePrompt">Klik segel hati untuk membuka surat</p>
+          </div>
+
+          <!-- Opened Letter Paper -->
+          <article class="letter-paper" id="letterPaper" hidden>
+            <div class="letter-header-line">
+              <span>04 Desember — Untuk Nur Laila Alvia</span>
+              <button type="button" id="closeLetterBtn" class="btn-text-small">Tutup Amplop</button>
+            </div>
+            <h3 class="letter-salutation">Hai Alvi, selamat ulang tahun ya.</h3>
+            <div class="letter-body">
+              <p>
+                Hari ini tepat 4 Desember — hari di mana seseorang yang paling aku syukuri kehadirannya lahir ke dunia. Selamat bertambah usia, selamat memasuki babak ke-15 dalam hidupmu.
+              </p>
+              <p>
+                Terima kasih sudah selalu jadi diri kamu sendiri. Terima kasih buat semua ketawa receh kita, buat foto-foto pakai filter aneh yang selalu berhasil bikin mood balik lagi, buat momen-momen sederhana yang ternyata paling aku kangenin setiap hari.
+              </p>
+              <p>
+                Di umur yang baru ini, aku nggak minta yang muluk-muluk buat kamu. Semoga kamu selalu sehat, selalu dikelilingi orang-orang yang tulus sayang sama kamu, dijauhkan dari hal-hal yang bikin sedih, dan semoga satu per satu cita-cita serta doa yang kamu simpan dalam hati pelan-pelan dikabulkan.
+              </p>
+              <p>
+                Kalau suatu hari kamu lagi capek atau ngerasa hari itu berat, inget ya — kamu nggak pernah sendirian. Aku selalu ada di sini, siap dengerin cerita kamu, siap ketawa bareng lagi, dan selalu bangga sama setiap langkah kecil yang kamu capai.
+              </p>
+              <p>
+                Sekali lagi, selamat ulang tahun, Nur Laila Alvia. Semoga hari ini dan hari-hari setelahnya selalu manis buat kamu.
+              </p>
+            </div>
+            <div class="letter-footer">
+              <p class="letter-closing">Dengan seluruh doa baik &amp; sayang,</p>
+              <p class="letter-signature">— Elka</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: KOTAK HARAPAN (WISH JAR) -->
+    <section id="harapan" class="section wish-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="chapter-tag">Bab 05 — Kotak Harapan</span>
+          <h2 class="section-title">Simpan Harapanmu di <em>Usia 15</em></h2>
+          <p class="section-desc">
+            Tulis doa atau hal yang pengen kamu wujudkan tahun ini, lalu masukkan ke dalam toples bintang biar tersimpan rapi di sini.
+          </p>
+        </div>
+
+        <div class="wish-layout reveal">
+          <form id="wishForm" class="wish-form">
+            <label for="wishInput" class="wish-label">Tulis satu harapan untuk tahun ini</label>
+            <textarea id="wishInput" rows="3" maxlength="180" placeholder="Contoh: Semoga selalu sehat, nilai makin bagus, dan makin sering jalan bareng Elka..." required></textarea>
+            <div class="wish-form-footer">
+              <span class="char-count" id="charCount">0 / 180</span>
+              <button type="submit" class="btn-primary btn-shimmer">Masukkan ke Toples</button>
+            </div>
+          </form>
+
+          <div class="wish-jar-panel">
+            <div class="jar-visual" id="jarVisual" aria-hidden="true">
+              <div class="jar-lid"></div>
+              <div class="jar-body" id="jarStars"></div>
+            </div>
+            <div class="wish-list-wrap">
+              <h3 class="wish-list-title">Daftar Harapan Alvi</h3>
+              <ul id="wishList" class="wish-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-monogram">Nur Laila Alvia ♥ Elka • 04 Desember 2011</p>
+      <p class="footer-note">Dibuat oleh Elka dengan sepenuh hati khusus untuk hari ulang tahunmu.</p>
+    </div>
+  </footer>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Detail Foto Kenangan">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Tutup foto">&times;</button>
+    <button id="lightboxPrev" class="lightbox-nav prev" type="button" aria-label="Foto sebelumnya">&#8249;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption-wrap">
+        <span id="lightboxNum" class="lightbox-num"></span>
+        <p id="lightboxCaption"></p>
+      </div>
+    </div>
+    <button id="lightboxNext" class="lightbox-nav next" type="button" aria-label="Foto berikutnya">&#8250;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
